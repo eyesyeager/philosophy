@@ -1,0 +1,414 @@
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* ===== 颜色：HSL 拆分变量，供 Tailwind hsl(var(--token) / <alpha-value>) 消费 ===== */
+    --color-brand: 248 21% 13%;          /* #1C1B29 墨黑 */
+    --color-brand-hover: 259 22% 32%;    /* #4A4063 紫灰 */
+    --color-brand-pressed: 248 24% 9%;
+    --color-brand-muted: 259 22% 32%;    /* #4A4063 */
+    --color-accent: 40 47% 60%;          /* #C9A86A 哲思金 */
+    --color-accent-hover: 39 43% 52%;
+    --color-accent-pressed: 37 39% 44%;
+
+    --color-success: 155 42% 39%;        /* #3A8D6B */
+    --color-warning: 39 69% 51%;         /* #D89B2A */
+    --color-error: 12 63% 46%;           /* #C0492C */
+    --color-info: 216 38% 47%;           /* #4A6FA5 */
+
+    --color-text-primary: 248 21% 13%;
+    --color-text-secondary: 250 7% 44%;
+    --color-text-tertiary: 255 6% 58%;
+    --color-text-inverse: 0 0% 100%;
+    --color-text-on-accent: 248 21% 13%;
+
+    --color-bg-base: 45 24% 96%;         /* #F7F6F2 */
+    --color-bg-subtle: 45 18% 92%;       /* #EFEDE7 */
+    --color-bg-elevated: 0 0% 100%;      /* #FFFFFF */
+    --color-bg-glass: 0 0% 100%;
+
+    --color-fill-subtle: 248 21% 13%;
+    --color-fill-default: 259 22% 32%;
+    --color-fill-strong: 259 22% 32%;
+
+    --color-border: 42 18% 84%;
+    --color-border-strong: 40 18% 73%;
+    --color-ring: 259 22% 32%;
+
+    /* ===== 字体 ===== */
+    --font-family-display: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-family-body: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-family-quote: "Songti SC", "Noto Serif SC", STSong, SimSun, serif;
+    --font-family-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    --font-size-display: 40px;
+    --font-size-title-1: 32px;
+    --font-size-title-2: 24px;
+    --font-size-subtitle: 20px;
+    --font-size-headline: 18px;
+    --font-size-body: 16px;
+    --font-size-callout: 15px;
+    --font-size-footnote: 13px;
+    --font-size-caption: 12px;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.12;
+    --line-height-title: 1.22;
+    --line-height-base: 1.7;
+    --line-height-ui: 1.45;
+    --letter-spacing-title: -0.02em;
+    --letter-spacing-display: -0.03em;
+    --letter-spacing-body: 0;
+
+    /* ===== 间距：8pt 基准 + 4pt 微调 ===== */
+    --space-0: 0;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+
+    /* ===== 圆角 ===== */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --radius-2xl: 28px;
+    --radius-full: 9999px;
+
+    /* ===== 阴影：克制，纸面层级优先 ===== */
+    --shadow-none: none;
+    --shadow-sm: 0 1px 2px hsl(248 21% 13% / 0.06);
+    --shadow-card: 0 10px 28px hsl(248 21% 13% / 0.08);
+    --shadow-float: 0 18px 48px hsl(248 21% 13% / 0.14);
+    --shadow-inset: inset 0 1px 0 hsl(0 0% 100% / 0.64);
+
+    /* ===== 玻璃与模糊 ===== */
+    --glass-bg-opacity: 0.78;
+    --glass-border-opacity: 0.62;
+    --blur-glass: 18px;
+
+    /* ===== z-index ===== */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-header: 30;
+    --z-sticky: 40;
+    --z-overlay: 50;
+    --z-drawer: 60;
+    --z-modal: 70;
+    --z-toast: 80;
+
+    /* ===== 动效 ===== */
+    --duration-instant: 120ms;
+    --duration-fast: 180ms;
+    --duration-normal: 240ms;
+    --duration-slow: 320ms;
+    --duration-page: 400ms;
+
+    --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-move: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --spring-default: 300, 30;
+    --spring-snappy: 400, 32;
+    --spring-smooth: 260, 36;
+
+    /* ===== 兼容旧占位变量（避免早期骨架类失效） ===== */
+    --color-primary: hsl(var(--color-brand));
+    --color-bg: hsl(var(--color-bg-base));
+    --color-text: hsl(var(--color-text-primary));
+    --radius-card: var(--radius-xl);
+  }
+
+  .dark,
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-brand: 45 24% 96%;
+    --color-brand-hover: 260 16% 82%;
+    --color-brand-pressed: 0 0% 100%;
+    --color-brand-muted: 262 21% 73%;
+    --color-accent: 40 55% 66%;
+    --color-accent-hover: 40 58% 72%;
+    --color-accent-pressed: 40 48% 58%;
+
+    --color-success: 154 38% 55%;
+    --color-warning: 39 78% 61%;
+    --color-error: 12 70% 61%;
+    --color-info: 215 48% 63%;
+
+    --color-text-primary: 45 24% 96%;
+    --color-text-secondary: 260 16% 82%;
+    --color-text-tertiary: 260 9% 62%;
+    --color-text-inverse: 248 21% 13%;
+    --color-text-on-accent: 248 21% 13%;
+
+    --color-bg-base: 250 20% 8%;
+    --color-bg-subtle: 252 20% 12%;
+    --color-bg-elevated: 250 18% 15%;
+    --color-bg-glass: 250 18% 15%;
+
+    --color-fill-subtle: 0 0% 100%;
+    --color-fill-default: 0 0% 100%;
+    --color-fill-strong: 0 0% 100%;
+
+    --color-border: 252 18% 31%;
+    --color-border-strong: 252 16% 42%;
+    --color-ring: 40 55% 66%;
+
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.24);
+    --shadow-card: 0 14px 34px hsl(0 0% 0% / 0.28);
+    --shadow-float: 0 24px 64px hsl(0 0% 0% / 0.38);
+    --shadow-inset: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+
+    --glass-bg-opacity: 0.72;
+    --glass-border-opacity: 0.22;
+  }
+
+  html {
+    min-width: 360px;
+    scroll-behavior: smooth;
+    background: hsl(var(--color-bg-base));
+    color: hsl(var(--color-text-primary));
+    font-family: var(--font-family-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 360px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+      radial-gradient(circle at top left, hsl(var(--color-accent) / 0.10), transparent 34rem),
+      linear-gradient(180deg, hsl(var(--color-bg-base)), hsl(var(--color-bg-subtle) / 0.54));
+    color: hsl(var(--color-text-primary));
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.34;
+    background-image:
+      linear-gradient(hsl(var(--color-brand) / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--color-brand) / 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, black, transparent 70%);
+  }
+
+  ::selection {
+    background: hsl(var(--color-accent) / 0.34);
+    color: hsl(var(--color-text-primary));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--color-ring) / 0.64);
+    outline-offset: 3px;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  [role='button'],
+  a,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .glass-panel {
+    border: 1px solid hsl(var(--color-border) / var(--glass-border-opacity));
+    background: hsl(var(--color-bg-glass) / var(--glass-bg-opacity));
+    box-shadow: var(--shadow-sm), var(--shadow-inset);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .surface-card {
+    border: 1px solid hsl(var(--color-border) / 0.86);
+    border-radius: var(--radius-xl);
+    background: hsl(var(--color-bg-elevated) / 0.92);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .surface-card-interactive {
+    transition:
+      transform var(--duration-normal) var(--ease-enter),
+      box-shadow var(--duration-normal) var(--ease-enter),
+      border-color var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .message-streaming {
+    border-color: hsl(var(--color-info) / 0.28);
+  }
+
+  .message-failed {
+    border-color: hsl(var(--color-error) / 0.42);
+    background: hsl(var(--color-error) / 0.07);
+  }
+
+  .message-interrupted {
+    border-color: hsl(var(--color-warning) / 0.48);
+    background: hsl(var(--color-warning) / 0.08);
+  }
+
+  .message-superseded {
+    opacity: 0.56;
+    filter: saturate(0.72);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .surface-card-interactive:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: hsl(var(--color-accent) / 0.34);
+      box-shadow: var(--shadow-float);
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+
+  .streaming-caret::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    border-radius: var(--radius-full);
+    background: hsl(var(--color-accent));
+    vertical-align: -0.12em;
+    animation: stream-caret 1s steps(2, end) infinite;
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      100deg,
+      hsl(var(--color-fill-subtle) / 0.05) 30%,
+      hsl(var(--color-fill-default) / 0.12) 42%,
+      hsl(var(--color-fill-subtle) / 0.05) 56%
+    );
+    background-size: 220% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .scrollbar-calm {
+    scrollbar-color: hsl(var(--color-border-strong) / 0.72) transparent;
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-calm::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .scrollbar-calm::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: var(--radius-full);
+    background: hsl(var(--color-border-strong) / 0.72);
+    background-clip: content-box;
+  }
+}
+
+@keyframes stream-caret {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+@keyframes thinking-dot {
+  0%, 80%, 100% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 220% 0; }
+  100% { background-position: -220% 0; }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}

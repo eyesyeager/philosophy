@@ -1,0 +1,95 @@
+# ===========================
+# macOS
+# ===========================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ===========================
+# IDE & Editor
+# ===========================
+.idea/
+.codebuddy/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ===========================
+# Java / Maven / Gradle
+# ===========================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.tmp
+
+# Maven
+dependency-reduced-pom.xml
+buildNumber.properties
+
+# Gradle
+.gradle/
+build/
+!gradle-wrapper.jar
+
+# ===========================
+# Node / Frontend
+# ===========================
+node_modules/
+dist/
+.npm
+.yarn/
+.pnpm-store/
+*.tsbuildinfo
+.next/
+.nuxt/
+.cache/
+coverage/
+
+# ===========================
+# Environment Config (Sensitive)
+# ===========================
+application.yml
+application-*.yml
+!.gitignore
+
+# ===========================
+# OS generated files
+# ===========================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===========================
+# Logs & Temp
+# ===========================
+logs/
+*.log
+*.pid
+*.seed
+tmp/
+temp/
+
+# ===========================
+# Docker
+# ===========================
+docker-compose.override.yml
+
+# ===========================
+# CodeBuddy (project data, not cache)
+# ===========================
+# .codebuddy/plans/
+
+application.yml

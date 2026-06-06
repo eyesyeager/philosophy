@@ -1,0 +1,37 @@
+{
+  "name": "philosophy-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "耶瞳哲域 - AI 哲学家对话平台前端（Vue3 + TS + Pinia + Vite + vite-ssg）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite-ssg build && tsx scripts/gen-seo.ts",
+    "build:csr": "vue-tsc --noEmit && vite build && tsx scripts/gen-seo.ts",
+    "build:no-seo": "vue-tsc --noEmit && vite-ssg build",
+    "preview": "vite preview",
+    "gen:seo": "tsx scripts/gen-seo.ts",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@rollup/rollup-darwin-arm64": "^4.61.1",
+    "axios": "^1.7.2",
+    "esbuild": "^0.21.5",
+    "lucide-vue-next": "^0.395.0",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.27",
+    "vue-router": "^4.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "3.4.17",
+    "tsx": "^4.11.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11",
+    "vite-ssg": "^0.23.7",
+    "vue-tsc": "^2.0.17"
+  }
+}
