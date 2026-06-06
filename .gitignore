@@ -91,5 +91,3 @@ docker-compose.override.yml
 # CodeBuddy (project data, not cache)
 # ===========================
 # .codebuddy/plans/
-
-application.yml

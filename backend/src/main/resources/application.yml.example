@@ -1,0 +1,84 @@
+# ============================================================
+# application-example.yml —— 配置占位模板（提交仓库，勿填真实密钥）
+# 复制为 application.yml 或用环境变量注入（见 .env.example）
+# 仅含基础设施参数；业务可变参数一律入 sys_config 表（反硬编码）
+# ============================================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: philosophy-backend
+  datasource:
+    url: jdbc:mysql://<MYSQL_HOST>:<MYSQL_PORT>/<MYSQL_DB>?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: <MYSQL_USER>
+    password: <MYSQL_PASSWORD>
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    # 若 schema 与种子已由迁移外手段（如 MCP）建立，设 baseline-version 跳过对应历史版本
+    baseline-version: 3
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: <REDIS_HOST>
+      port: 6379
+      password: <REDIS_PASSWORD>
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 4
+
+# eyesUser SSO（clientId=659812 为前端使用；后端用 appId）
+eyes-auth:
+  enabled: true
+  app-id: philosophy          # 运维信息：appId=philosophy
+  auth-type: 1                # 单 token，响应头回写续期
+  thrift:
+    host: 119.29.213.134      # eyesUser Thrift 服务地址（与 Redis 同主机，端口不同）
+    port: 9011
+
+hunyuan:
+  base-url: https://api.hunyuan.cloud.tencent.com/v1
+  api-key: <HUNYUAN_API_KEY>
+  connect-timeout-ms: 10000
+  read-timeout-ms: 60000
+  # 默认模型名属业务配置，存 sys_config: chat.model.default_name = hunyuan-turbos-latest
+
+cos:
+  secret-id: <COS_SECRET_ID>
+  secret-key: <COS_SECRET_KEY>
+  region: ap-guangzhou
+  bucket: philosophy-1305182252
+  base-url: https://philosophy-1305182252.cos.ap-guangzhou.myqcloud.com
+
+logging:
+  level:
+    root: INFO
+    top.eyescode.philosophy: INFO
+  # 日志文件输出目录（logback-spring.xml 读取；相对启动工作目录）
+  file:
+    path: ${LOG_PATH:logs}
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 30
+      total-size-cap: 5GB
